@@ -1,0 +1,89 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+.eggs/
+*.egg-info/
+wheels/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checking and linting
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# Generated RAG data and indexes
+data/processed/
+data/embeddings/
+data/vector_store/
+vector_store/
+chroma_db/
+.faiss/
+*.faiss
+*.index
+
+# Model and embedding caches
+.cache/
+huggingface_cache/
+models/
+
+# Generated evaluation outputs
+results/tmp/
+reports/generated/
+*.tmp
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Desktop.ini
+# ChromaDB persistent storage
+chroma_db/
+chroma/
+.chroma/

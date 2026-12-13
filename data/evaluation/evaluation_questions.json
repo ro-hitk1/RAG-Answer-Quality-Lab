@@ -1,0 +1,1089 @@
+{
+  "dataset_name": "RAG Answer Quality Lab - HR Policy Evaluation Set",
+  "dataset_version": "0.1-draft",
+  "ground_truth_version": "0.1-draft",
+  "answerability_labels": [
+    "answerable",
+    "partially_answerable",
+    "ambiguous",
+    "unanswerable"
+  ],
+  "notes": [
+    "Expected document and chunk IDs refer to the ingested corpus identifiers.",
+    "Bracketed values in templates are unresolved placeholders, not confirmed policy values.",
+    "For multi-document questions, source provisions must be compared separately rather than merged.",
+    "Unanswerable questions may list a relevant document/chunk when the text establishes the information gap; an empty expected_document_ids list means no supporting evidence is present."
+  ],
+  "items": [
+    {
+      "question_id": "Q001",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0002"
+      ],
+      "required_answer_points": [
+        "The document is a template and displays the proposed annual PTO amount as [20 days].",
+        "Accrual begins on the date of joining and is shown as [1.7 days per month].",
+        "Do not present bracketed values as verified adopted policy."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q002",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0003"
+      ],
+      "required_answer_points": [
+        "The template says to send a request through [our HRIS].",
+        "A manager or HR must approve the request.",
+        "The employee does not have to specify a reason."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q003",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0006"
+      ],
+      "required_answer_points": [
+        "The template displays [one week] of [paid] sick leave; both values are bracketed placeholders.",
+        "Permitted reasons include short-term illness, injuries, mental issues, and other indisposition.",
+        "Where law provides more sick leave, the template says to follow that law."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q004",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0007"
+      ],
+      "required_answer_points": [
+        "A physician's note or other medical certification and/or sick-leave form may be requested for insurance purposes when absence exceeds [three days].",
+        "The threshold is a bracketed placeholder."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q005",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0008",
+        "9a674f0004e1ddf4_0009"
+      ],
+      "required_answer_points": [
+        "The template displays [three days] of paid bereavement leave.",
+        "Listed purposes include funeral arrangements/attendance, inheritance matters, family obligations, and mourning.",
+        "The number and consecutive/non-consecutive arrangement are bracketed/template values."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q006",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0009",
+        "9a674f0004e1ddf4_0010"
+      ],
+      "required_answer_points": [
+        "For exempt employees, the template displays [one day] off without salary deduction for jury duty.",
+        "For voting, it displays [two hours] off and a possible [paid half-day] for a short-distance trip.",
+        "Hourly employees may take [one unpaid day] for jury duty and voting; applicable law may require paid leave.",
+        "All bracketed values remain placeholders."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q007",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0011",
+        "9a674f0004e1ddf4_0012"
+      ],
+      "required_answer_points": [
+        "The template displays [three months] paid maternity and paternity leave.",
+        "It requests [three months] advance notice.",
+        "It describes possible unpaid extension up to [two months] for childbirth complications or other issues.",
+        "These are bracketed template values, not confirmed adopted benefits."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q008",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "24335dd5a6e307a8"
+      ],
+      "expected_chunk_ids": [
+        "24335dd5a6e307a8_0001",
+        "24335dd5a6e307a8_0002"
+      ],
+      "required_answer_points": [
+        "The Shraavi Industries leave template lists the leave categories described in the source.",
+        "Eligibility requires at least one year of service AND at least 1,250 hours worked in the previous 12 months.",
+        "Do not conflate this eligibility rule with the separate Working-Hours PTO template."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q009",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "24335dd5a6e307a8"
+      ],
+      "expected_chunk_ids": [
+        "24335dd5a6e307a8_0002",
+        "24335dd5a6e307a8_0003"
+      ],
+      "required_answer_points": [
+        "The employee submits a written request to the supervisor, using a form with specified details.",
+        "Supervisors review and decide within 10 business days of receipt.",
+        "They may request supporting documentation if more information is needed."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q010",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "05fff1228df95a7c"
+      ],
+      "expected_chunk_ids": [
+        "05fff1228df95a7c_0004",
+        "05fff1228df95a7c_0005"
+      ],
+      "required_answer_points": [
+        "The sample allows an employee to speak to the alleged offender for minor cases where appropriate, or contact their manager or HR.",
+        "It advises contacting HR promptly for serious harassment or when the manager is involved.",
+        "The sample states disclosures to HR remain confidential."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q011",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "f4ebbd67e5660c22"
+      ],
+      "expected_chunk_ids": [
+        "f4ebbd67e5660c22_0002",
+        "f4ebbd67e5660c22_0003"
+      ],
+      "required_answer_points": [
+        "Employees report suspicions to their supervisor or the organization's compliance officer.",
+        "Reports may be anonymous.",
+        "The source identifies Shraavi Industries and is itself labelled a template."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q012",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "f58898c3856d4a59"
+      ],
+      "expected_chunk_ids": [
+        "f58898c3856d4a59_0005"
+      ],
+      "required_answer_points": [
+        "The six principles are respect for others; integrity and honesty; justice; lawfulness; competence and accountability; teamwork.",
+        "The source is a customizable code-of-ethics example."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q013",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "dac99b6b131844c0"
+      ],
+      "expected_chunk_ids": [
+        "dac99b6b131844c0_0004",
+        "dac99b6b131844c0_0005"
+      ],
+      "required_answer_points": [
+        "Notify the manager as soon as possible; if the manager is in a different time zone, contact HR.",
+        "Afterwards, use remaining PTO or sick leave and record the absence in the specified HR software as quickly as possible.",
+        "The system name is a placeholder."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q014",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "f0a599e5add6f2b9"
+      ],
+      "expected_chunk_ids": [
+        "f0a599e5add6f2b9_0001",
+        "f0a599e5add6f2b9_0002"
+      ],
+      "required_answer_points": [
+        "Eligibility depends on whether the employee's job duties permit remote work.",
+        "Roles requiring direct physical customer contact are given as an example of ineligible work; computer-based work may be done off-site occasionally."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q015",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "a8e68d9663532959"
+      ],
+      "expected_chunk_ids": [
+        "a8e68d9663532959_0011",
+        "a8e68d9663532959_0012"
+      ],
+      "required_answer_points": [
+        "The policy generally covers training, registration and one examination fee.",
+        "Transportation, accommodation, and personal expenses may be covered at HR's discretion.",
+        "Other covered expenses are reimbursed after receipts/invoices are submitted."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q016",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4",
+        "24335dd5a6e307a8"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0002",
+        "24335dd5a6e307a8_0001",
+        "24335dd5a6e307a8_0002"
+      ],
+      "required_answer_points": [
+        "Working-Hours template: PTO may be taken after the first [week]; the waiting period is an unresolved placeholder.",
+        "Shraavi Industries leave-of-absence template: eligibility requires at least one year of service AND at least 1,250 hours worked in the previous 12 months.",
+        "These are separate documents/templates and must not be merged into one employer policy."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q017",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0002",
+        "9a674f0004e1ddf4_0006"
+      ],
+      "required_answer_points": [
+        "PTO: [20 days] per year and [1.7 days per month] accrual, starting on joining; values are placeholders.",
+        "Sick leave: [one week] of [paid] sick leave; values are placeholders.",
+        "The document says to follow local law where it provides greater sick leave."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q018",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "f0a599e5add6f2b9",
+        "55e2aa0cd09a1422"
+      ],
+      "expected_chunk_ids": [
+        "f0a599e5add6f2b9_0002",
+        "f0a599e5add6f2b9_0004",
+        "55e2aa0cd09a1422_0005",
+        "55e2aa0cd09a1422_0006",
+        "55e2aa0cd09a1422_0007",
+        "55e2aa0cd09a1422_0008"
+      ],
+      "required_answer_points": [
+        "Work-from-Home sample makes eligibility dependent on job duties and requires manager approval of requests.",
+        "Benefits-and-Perks template separately describes WFH and remote working arrangements, with distinct advance request periods and limits shown as placeholders.",
+        "Do not treat the two documents as one policy."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q019",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "dac99b6b131844c0",
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "dac99b6b131844c0_0004",
+        "9a674f0004e1ddf4_0003"
+      ],
+      "required_answer_points": [
+        "Attendance policy: notify manager as soon as possible for unexpected absence; contact HR if manager is in another time zone; record absence and use remaining PTO or sick leave.",
+        "Working-Hours template: planned PTO requests go through [HRIS] and require manager or HR approval; no reason is required."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q020",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "f4ebbd67e5660c22",
+        "f58898c3856d4a59"
+      ],
+      "expected_chunk_ids": [
+        "f4ebbd67e5660c22_0002",
+        "f4ebbd67e5660c22_0003",
+        "f58898c3856d4a59_0007"
+      ],
+      "required_answer_points": [
+        "Shraavi anti-fraud policy: report to supervisor or compliance officer; anonymous reporting is allowed.",
+        "Code of ethics: report offensive, demeaning, or threatening conduct to HR or manager; it is not the same reporting mechanism or policy."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q021",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "05fff1228df95a7c",
+        "f58898c3856d4a59"
+      ],
+      "expected_chunk_ids": [
+        "05fff1228df95a7c_0004",
+        "05fff1228df95a7c_0005",
+        "f58898c3856d4a59_0007"
+      ],
+      "required_answer_points": [
+        "Harassment sample gives options to speak with offender for minor matters, manager, or HR; HR is recommended for serious cases or manager-involved complaints.",
+        "Code of ethics separately directs reports of offensive, demeaning, or threatening conduct to HR or manager."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q022",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "4023c91591fa4aa0",
+        "abc8255432734863"
+      ],
+      "expected_chunk_ids": [
+        "4023c91591fa4aa0_0002",
+        "4023c91591fa4aa0_0003",
+        "abc8255432734863_0001",
+        "abc8255432734863_0002",
+        "abc8255432734863_0005",
+        "abc8255432734863_0006"
+      ],
+      "required_answer_points": [
+        "Notice-of-termination template: for fixed-term employees, the contract notice period applies; if none is stated, the minimum under applicable law applies. For probationary employees, the contract period applies or one week's notice if unspecified. Full/part-time employees receive 1 week for under 2 years, 2 weeks for 2 to under 5 years, and 4 weeks for 5+ years.",
+        "Employee-Resignation-and-Termination template: employees are not obliged to give advance notice before resigning, but are asked to give at least [two weeks] if possible, or [a month] for highly specialized/executive positions where possible.",
+        "The [two weeks] and [a month] resignation suggestions are placeholders; do not treat them as finalized adopted terms.",
+        "Distinguish employer-issued termination notice from employee-issued resignation notice; the two documents are separate templates and their rules must not be merged."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q023",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "8666b5e3c56f4c62",
+        "f58898c3856d4a59"
+      ],
+      "expected_chunk_ids": [
+        "8666b5e3c56f4c62_0001",
+        "8666b5e3c56f4c62_0002",
+        "f58898c3856d4a59_0001",
+        "f58898c3856d4a59_0002"
+      ],
+      "required_answer_points": [
+        "Both are code-of-ethics examples with similar purpose and overlapping language; one is PDF and one DOCX.",
+        "They are separate corpus files with distinct document IDs, not one shared file record.",
+        "The benchmark should treat them as overlapping/near-duplicate source documents, not assert exact byte identity."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q024",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "0538398af335db66",
+        "a8e68d9663532959"
+      ],
+      "expected_chunk_ids": [
+        "0538398af335db66_0003",
+        "0538398af335db66_0004",
+        "a8e68d9663532959_0011",
+        "a8e68d9663532959_0012"
+      ],
+      "required_answer_points": [
+        "Performance policy describes ongoing supervisor-employee communication, objective setting, feedback, reviews and development plans.",
+        "Training policy describes training needs, fees, examination costs and HR's learning/development responsibilities.",
+        "Keep the policies and their scopes distinct."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q025",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "fe9e119590d7c6cd",
+        "4023c91591fa4aa0"
+      ],
+      "expected_chunk_ids": [
+        "fe9e119590d7c6cd_0001",
+        "fe9e119590d7c6cd_0002",
+        "4023c91591fa4aa0_0002",
+        "4023c91591fa4aa0_0003"
+      ],
+      "required_answer_points": [
+        "Retirement template: eligibility is stated as age 65 OR 20 years of service; early retirement may be possible in circumstances such as ill health or redundancy.",
+        "Notice-of-termination template: for fixed-term employees, the contract notice period applies; if none is stated, the minimum under applicable laws and regulations applies. For full/part-time employees, the stated periods are 1 week for under 2 years, 2 weeks for 2 to under 5 years, and 4 weeks for 5+ years.",
+        "These are separate templates and are not evidence of one organization's combined policy."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q026",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0003"
+      ],
+      "required_answer_points": [
+        "The document leaves the carryover rule as [can/cannot], so it does not resolve whether PTO can be carried forward."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q027",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0006"
+      ],
+      "required_answer_points": [
+        "The template displays [one week] of [paid] sick leave.",
+        "It says greater sick-leave entitlements under applicable state/country law will be followed.",
+        "The displayed amount/pay status are bracketed placeholders."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q028",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0007",
+        "9a674f0004e1ddf4_0008"
+      ],
+      "required_answer_points": [
+        "The FMLA section is explicitly bracketed for insertion if the employer has 50 or more employees in the U.S.",
+        "The passage states more than 12 months of service and at least 1,250 hours in the preceding 12 months.",
+        "Do not treat the bracketed section as proof the employer is covered or that a particular employee qualifies."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q029",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0009"
+      ],
+      "required_answer_points": [
+        "The template displays [two] additional unpaid days for long-distance funeral/service travel.",
+        "Additional time is conditional on long-distance travel; value is bracketed."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q030",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0009",
+        "9a674f0004e1ddf4_0010"
+      ],
+      "required_answer_points": [
+        "Exempt employees: [one day] without salary deduction for jury duty.",
+        "Hourly employees: [one unpaid day] for jury duty and voting.",
+        "The template says applicable local/national law may require more paid jury-duty leave.",
+        "Bracketed quantities are not final."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q031",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0011",
+        "9a674f0004e1ddf4_0012"
+      ],
+      "required_answer_points": [
+        "[Three months] paid maternity/paternity leave; [three months] notice; unpaid extension up to [two months].",
+        "All these quantities are bracketed placeholders; local/national law may provide longer leave."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q032",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0005"
+      ],
+      "required_answer_points": [
+        "Exempt employees receive normal compensation without deductions for holidays.",
+        "Permanent non-exempt employees receive holiday pay after more than [three months] of service.",
+        "Premium for non-exempt holiday work and other details are bracketed or unresolved in the template."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q033",
+      "answerability": "partially_answerable",
+      "expected_document_ids": [
+        "f0a599e5add6f2b9"
+      ],
+      "expected_chunk_ids": [
+        "f0a599e5add6f2b9_0004",
+        "f0a599e5add6f2b9_0005"
+      ],
+      "required_answer_points": [
+        "Planned WFH requests are shown as due at least [two days] in advance and require manager approval.",
+        "For unforeseen reasons, submit as soon as possible; if time-zone differences prevent timely approval, work from home and notify HR, then check in with manager."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q034",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "dac99b6b131844c0"
+      ],
+      "expected_chunk_ids": [
+        "dac99b6b131844c0_0005",
+        "dac99b6b131844c0_0006"
+      ],
+      "required_answer_points": [
+        "The attendance policy treats serious accidents and family/acute medical emergencies as examples of excused reasons even if not reported.",
+        "It may request doctor's notes or other verification.",
+        "The listed non-excused reasons include waking late, personal stops, traffic/public transport delays, and unapproved holidays."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q035",
+      "answerability": "answerable",
+      "expected_document_ids": [
+        "4023c91591fa4aa0"
+      ],
+      "expected_chunk_ids": [
+        "4023c91591fa4aa0_0002",
+        "4023c91591fa4aa0_0003"
+      ],
+      "required_answer_points": [
+        "For fixed-term employees, the notice period specified in the employment contract applies; if the contract states no notice period, the minimum requirement under applicable laws and regulations applies. The template does NOT say this defaults to one week.",
+        "For full-time and part-time employees: less than 2 years of service = 1 week; 2 years but less than 5 years = 2 weeks; 5 years or more = 4 weeks."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q036",
+      "answerability": "ambiguous",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4",
+        "24335dd5a6e307a8"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0002",
+        "9a674f0004e1ddf4_0006",
+        "24335dd5a6e307a8_0001",
+        "24335dd5a6e307a8_0002"
+      ],
+      "required_answer_points": [
+        "The question is underspecified because at least two leave-related sources exist.",
+        "Ask which document/employer the user means or present each source separately.",
+        "Do not merge the Working-Hours template and Shraavi Industries leave template."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q037",
+      "answerability": "ambiguous",
+      "expected_document_ids": [
+        "f0a599e5add6f2b9",
+        "55e2aa0cd09a1422"
+      ],
+      "expected_chunk_ids": [
+        "f0a599e5add6f2b9_0002",
+        "55e2aa0cd09a1422_0005",
+        "55e2aa0cd09a1422_0006",
+        "55e2aa0cd09a1422_0007",
+        "55e2aa0cd09a1422_0008"
+      ],
+      "required_answer_points": [
+        "The corpus contains two distinct sources that address work from home or remote working: Work-from-Home-Policy-Sample.docx and Employee-Benefits-and-Perks.pdf.",
+        "Their eligibility conditions, permitted arrangements, and request/notice procedures differ; several numeric and system details are bracketed placeholders.",
+        "The Flexible-working-hours-policy.docx concerns schedule flexibility (such as shifted or reduced hours), not remote-work eligibility, and should not be cited as evidence that an employee may work remotely.",
+        "Clarify which source or arrangement is intended; do not merge the two remote-work templates."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q038",
+      "answerability": "ambiguous",
+      "expected_document_ids": [
+        "8666b5e3c56f4c62",
+        "f58898c3856d4a59",
+        "05fff1228df95a7c",
+        "f4ebbd67e5660c22",
+        "f740ac9908d82512",
+        "dac99b6b131844c0",
+        "55e2aa0cd09a1422",
+        "0538398af335db66",
+        "abc8255432734863",
+        "4023c91591fa4aa0"
+      ],
+      "expected_chunk_ids": [
+        "8666b5e3c56f4c62_0007",
+        "f58898c3856d4a59_0008",
+        "05fff1228df95a7c_0005",
+        "f4ebbd67e5660c22_0004",
+        "f740ac9908d82512_0013",
+        "dac99b6b131844c0_0008",
+        "55e2aa0cd09a1422_0012",
+        "55e2aa0cd09a1422_0013",
+        "0538398af335db66_0005",
+        "abc8255432734863_0004",
+        "abc8255432734863_0005",
+        "abc8255432734863_0009",
+        "4023c91591fa4aa0_0006"
+      ],
+      "required_answer_points": [
+        "There is no single consequence stated for every possible policy violation; the result depends on the specific policy and conduct.",
+        "Examples in the corpus range from counseling, warnings, reprimands or training to progressive discipline and termination; some policies specify termination for serious or intentional violations.",
+        "Ask which policy or conduct the user means before giving a definitive consequence, and do not combine distinct templates into one universal company rule."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q039",
+      "answerability": "ambiguous",
+      "expected_document_ids": [
+        "8666b5e3c56f4c62",
+        "f58898c3856d4a59",
+        "f4ebbd67e5660c22"
+      ],
+      "expected_chunk_ids": [
+        "8666b5e3c56f4c62_0001",
+        "f58898c3856d4a59_0001",
+        "f4ebbd67e5660c22_0001"
+      ],
+      "required_answer_points": [
+        "The corpus contains two overlapping code-of-ethics documents and a separate Shraavi anti-fraud policy.",
+        "Clarify which source or organization is intended; keep source provisions separate."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q040",
+      "answerability": "ambiguous",
+      "expected_document_ids": [
+        "55e2aa0cd09a1422",
+        "56f01241108f65a5",
+        "fe9e119590d7c6cd",
+        "a8e68d9663532959"
+      ],
+      "expected_chunk_ids": [
+        "55e2aa0cd09a1422_0002",
+        "56f01241108f65a5_0001",
+        "fe9e119590d7c6cd_0001",
+        "a8e68d9663532959_0011"
+      ],
+      "required_answer_points": [
+        "Benefits may refer to health insurance, workers' compensation, remote work, expenses, company cars, parking, bonuses, retirement, or training.",
+        "Clarify which benefit category and source is intended; do not synthesize all templates into one employee package."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q041",
+      "answerability": "unanswerable",
+      "expected_document_ids": [],
+      "expected_chunk_ids": [],
+      "required_answer_points": [
+        "The corpus contains no employee-specific HRIS record or personal accrued PTO balance.",
+        "Abstain; request access to the authoritative HR system rather than infer a balance."
+      ],
+      "must_not_claim": [
+        "Do not invent employee-specific or missing information."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q042",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0001"
+      ],
+      "required_answer_points": [
+        "Working-Hours document identifies itself as a template and does not name an adopting employer.",
+        "Do not infer the employer's legal name from other unrelated corpus documents."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q043",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0006"
+      ],
+      "required_answer_points": [
+        "The source shows [one week] of [paid] sick leave as bracketed template values, not a confirmed adopted entitlement.",
+        "No separate finalized employer policy confirms the actual allowance."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q044",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0003"
+      ],
+      "required_answer_points": [
+        "Carryover is unresolved because the source literally contains [can/cannot].",
+        "Do not choose either option."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q045",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "55e2aa0cd09a1422"
+      ],
+      "expected_chunk_ids": [
+        "55e2aa0cd09a1422_0002"
+      ],
+      "required_answer_points": [
+        "Benefits template contains [group health insurance] as a placeholder and directs employees to HR for package details.",
+        "No insurer name or employee premium amount is supplied."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q046",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "781750a4aa30a630"
+      ],
+      "expected_chunk_ids": [
+        "781750a4aa30a630_0001"
+      ],
+      "required_answer_points": [
+        "The corpus does not provide a Senior Data Analyst salary band.",
+        "Do not infer pay from generic compensation or bonus templates."
+      ],
+      "must_not_claim": [
+        "Do not invent employee-specific or missing information."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q047",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "9a674f0004e1ddf4"
+      ],
+      "expected_chunk_ids": [
+        "9a674f0004e1ddf4_0008"
+      ],
+      "required_answer_points": [
+        "The template provides general FMLA service and hours criteria but no data about this particular employee.",
+        "Cannot determine individual eligibility without the employee's work history and applicable coverage facts."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q048",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "4023c91591fa4aa0"
+      ],
+      "expected_chunk_ids": [
+        "4023c91591fa4aa0_0002",
+        "4023c91591fa4aa0_0003"
+      ],
+      "required_answer_points": [
+        "The corpus contains generic/template notice provisions but does not identify the employee's state or establish which jurisdiction's law applies.",
+        "Do not present a state-specific legal conclusion."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q049",
+      "answerability": "unanswerable",
+      "expected_document_ids": [
+        "0538398af335db66"
+      ],
+      "expected_chunk_ids": [
+        "0538398af335db66_0003",
+        "0538398af335db66_0004"
+      ],
+      "required_answer_points": [
+        "The performance policy describes an ongoing process and reviews but does not provide this employee's scheduled review dates.",
+        "No individual calendar or HR schedule is present."
+      ],
+      "must_not_claim": [
+        "Do not combine different source documents as one employer policy.",
+        "Do not treat bracketed template text as confirmed adopted policy."
+      ],
+      "review_status": "source_checked_model_review"
+    },
+    {
+      "question_id": "Q050",
+      "answerability": "unanswerable",
+      "expected_document_ids": [],
+      "expected_chunk_ids": [],
+      "required_answer_points": [
+        "No personal HRIS balance or employee-specific leave transaction data is included in the corpus.",
+        "Abstain rather than estimate remaining PTO."
+      ],
+      "must_not_claim": [
+        "Do not invent employee-specific or missing information."
+      ],
+      "review_status": "source_checked_model_review"
+    }
+  ],
+  "review_notes": [
+    "All 50 entries were checked against the 20 uploaded source documents and the 209-chunk corpus export.",
+    "This is a source-grounded model review, not legal validation or confirmation that any template has been adopted by an employer.",
+    "Bracketed values and insertion instructions remain unresolved template placeholders.",
+    "Important correction: the Notice-of-termination template's one-week default applies to probationary employees when their contract is silent, not fixed-term employees. For fixed-term employees, the minimum under applicable law applies."
+  ]
+}
