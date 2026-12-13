@@ -50,6 +50,7 @@ def format_context(
     Stable identity is retained separately through document_id and
     chunk_id. C1, C2, etc. are only labels for this answer.
     """
+
     context_parts = []
     sources = []
     seen_stable_keys = set()
@@ -91,6 +92,7 @@ def format_context(
         sources.append(source)
 
         page = chunk.get("page_number")
+
         page_text = (
             f", page {page}"
             if page not in (None, -1)
@@ -118,6 +120,7 @@ def build_response_schema(valid_source_ids: list[str]) -> dict:
     Build a strict JSON schema whose source IDs are restricted to
     the chunks retrieved for this question.
     """
+
     if not valid_source_ids:
         raise ValueError(
             "Cannot build a response schema without source IDs."
@@ -253,7 +256,6 @@ and explain the evidence gap in limitations.
     ]
 
 
-
 # ---------------------------------------------------------------------
 # Structured answer validation
 # ---------------------------------------------------------------------
@@ -266,6 +268,7 @@ def validate_structured_answer(
     Validate JSON structure, citation IDs, and document-level
     source consistency for each claim.
     """
+
     if not isinstance(data, dict):
         raise ValueError("The model response is not a JSON object.")
 
@@ -348,6 +351,7 @@ def format_answer(
     """
     Add source filenames and citations programmatically.
     """
+
     answer_parts = []
 
     for item in data["claims"]:
@@ -391,12 +395,22 @@ def format_answer(
 
 def generate_answer(
     question: str,
-    top_k: int = DEFAULT_TOP_K
+    top_k: int = DEFAULT_TOP_K,
+    retrieved_chunks_override: list[dict[str, Any]] | None = None
 ) -> dict:
     """
     Retrieve evidence, generate structured claims, validate source
     attribution, and return the answer with stable source metadata.
+
+    Normal Q&A:
+        Retrieves evidence internally using retrieve().
+
+    Evaluation:
+        Reuses retrieved_chunks_override supplied by the evaluation
+        runner, ensuring answer generation uses the same chunks
+        measured by the retrieval evaluator.
     """
+
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Please enter a non-empty question.")
 
@@ -409,11 +423,22 @@ def generate_answer(
             "top_k must be an integer between 1 and 10."
         )
 
-    # 1. Retrieve evidence.
-    retrieved_chunks = retrieve(
-        question.strip(),
-        top_k=top_k
-    )
+    # 1. Retrieve evidence or reuse supplied evidence.
+    if retrieved_chunks_override is not None:
+
+        if not isinstance(retrieved_chunks_override, list):
+            raise TypeError(
+                "retrieved_chunks_override must be a list."
+            )
+
+        retrieved_chunks = retrieved_chunks_override
+
+    else:
+
+        retrieved_chunks = retrieve(
+            question.strip(),
+            top_k=top_k
+        )
 
     if not retrieved_chunks:
         return {
@@ -488,6 +513,7 @@ def generate_answer(
     # 5. Parse JSON.
     try:
         structured_answer = json.loads(message_content)
+
     except json.JSONDecodeError as exc:
         raise ValueError(
             "The model response was not valid JSON. "
@@ -560,13 +586,16 @@ def display_answer(result: dict) -> None:
             print(
                 f"    Document ID: {source['document_id']}"
             )
+
             print(
                 f"    Chunk ID: {source['chunk_id']}"
             )
+
             print(
                 f"    Stable source key: "
                 f"{source['stable_source_key']}"
             )
+
     else:
         print("No supporting sources were cited.")
 
