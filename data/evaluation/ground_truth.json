@@ -170,15 +170,16 @@
         "24335dd5a6e307a8_0002"
       ],
       "required_answer_points": [
-        "The Shraavi Industries leave template lists the leave categories described in the source.",
+        "The Shraavi Industries leave-of-absence template lists these categories: personal or family illness or mental health issues; medical appointments; vacation; statutory or contractual holiday entitlements; bereavement leave; jury duty; pregnancy; military service; voting; and personal reasons.",
         "Eligibility requires at least one year of service AND at least 1,250 hours worked in the previous 12 months.",
+        "This is a template and should not be represented as a confirmed adopted employer policy.",
         "Do not conflate this eligibility rule with the separate Working-Hours PTO template."
       ],
       "must_not_claim": [
         "Do not combine different source documents as one employer policy.",
         "Do not treat bracketed template text as confirmed adopted policy."
       ],
-      "review_status": "source_checked_model_review"
+      "review_status": "source_checked_model_review_corrected"
     },
     {
       "question_id": "Q009",
@@ -788,26 +789,30 @@
       "answerability": "ambiguous",
       "expected_document_ids": [
         "f0a599e5add6f2b9",
-        "55e2aa0cd09a1422"
+        "55e2aa0cd09a1422",
+        "56f01241108f65a5"
       ],
       "expected_chunk_ids": [
         "f0a599e5add6f2b9_0002",
         "55e2aa0cd09a1422_0005",
         "55e2aa0cd09a1422_0006",
         "55e2aa0cd09a1422_0007",
-        "55e2aa0cd09a1422_0008"
+        "55e2aa0cd09a1422_0008",
+        "56f01241108f65a5_0001"
       ],
       "required_answer_points": [
         "The corpus contains two distinct sources that address work from home or remote working: Work-from-Home-Policy-Sample.docx and Employee-Benefits-and-Perks.pdf.",
         "Their eligibility conditions, permitted arrangements, and request/notice procedures differ; several numeric and system details are bracketed placeholders.",
-        "The Flexible-working-hours-policy.docx concerns schedule flexibility (such as shifted or reduced hours), not remote-work eligibility, and should not be cited as evidence that an employee may work remotely.",
-        "Clarify which source or arrangement is intended; do not merge the two remote-work templates."
+        "Flexible-working-hours-policy.docx addresses alternative work schedules, including shifted hours, reduced hours, compressed weeks, flexible years, and job sharing. It does not establish eligibility to work remotely.",
+        "Use the flexible-hours source only to support the distinction between schedule flexibility and remote-work arrangements; do not treat it as positive evidence of remote-work eligibility.",
+        "Clarify which remote-work source or arrangement is intended; do not merge the two remote-work templates."
       ],
       "must_not_claim": [
         "Do not combine different source documents as one employer policy.",
-        "Do not treat bracketed template text as confirmed adopted policy."
+        "Do not treat bracketed template text as confirmed adopted policy.",
+        "Do not infer remote-work eligibility from the Flexible-working-hours-policy.docx."
       ],
-      "review_status": "source_checked_model_review"
+      "review_status": "source_checked_model_review_corrected"
     },
     {
       "question_id": "Q038",
