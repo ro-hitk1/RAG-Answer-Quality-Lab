@@ -2,15 +2,15 @@
 
 ## 1. Project Overview
 
-The RAG Answer Quality Lab is a retrieval-augmented question-answering system developed over a corpus of 20 HR policy documents. The project includes an evaluation dataset of 50 questions covering answerable, partially answerable, ambiguous, and unanswerable scenarios.
+The RAG Answer Quality Lab is a retrieval-augmented question-answering system built using a collection of 20 HR policy documents. To evaluate its performance, I created a dataset of 50 questions covering different scenarios, including questions that are answerable, partially answerable, ambiguous, or unanswerable using the available documents.
 
-The system uses Gemini embeddings for text representation, ChromaDB for vector storage and similarity-based retrieval, and Groq for answer generation and LLM-based faithfulness evaluation.
+The system uses Gemini embeddings to represent document content, ChromaDB to store and retrieve relevant information, and Groq for answer generation and LLM-based faithfulness evaluation.
 
-The primary objective is to evaluate not only whether the system retrieves relevant documents but also whether its generated answers remain grounded in the retrieved evidence.
+The main goal of this project was to look beyond whether the system could generate an answer. I also wanted to understand whether it could retrieve the right information and whether its answers were actually supported by the retrieved evidence.
 
 ## 2. Baseline Evaluation Results
 
-The original evaluation was conducted using 50 questions and a retrieval cutoff of K = 5.
+I initially evaluated the system using all 50 questions with a retrieval cutoff of K = 5.
 
 | Metric | Mean score | Questions scored |
 |---|---:|---:|
@@ -20,63 +20,77 @@ The original evaluation was conducted using 50 questions and a retrieval cutoff 
 | Chunk Recall@5 | 0.760 | 48 |
 | Mean Faithfulness | 0.883 | 50 |
 
-All 50 questions completed successfully, with no execution failures. Retrieval metrics were calculated over 48 questions because two questions did not have expected document or chunk IDs. Faithfulness was evaluated across all 50 questions.
+All 50 questions completed successfully, with no execution failures. The retrieval metrics were calculated over 48 questions because two questions did not have expected document or chunk IDs. Faithfulness was evaluated across all 50 questions.
 
-These results indicate strong document-level retrieval, but lower chunk-level coverage and some weaknesses in answer faithfulness.
+At first glance, the results look strong at the document level. However, the chunk-level scores are lower, which points to an important issue: finding the correct document does not always mean finding the exact passage needed to answer the question.
+
+The faithfulness score also indicates that some generated answers were not fully supported by the retrieved information.
 
 ## 3. What Failed and Why
 
-### A. Retrieving the correct document did not always retrieve the correct passage
+### A. Finding the right document did not always mean finding the right passage
 
-Document Hit Rate@5 was 1.000, whereas Chunk Hit Rate@5 was 0.875 and Chunk Recall@5 was 0.760.
+One of the clearest findings from the evaluation was the difference between document-level and chunk-level retrieval performance.
 
-Six scored questions (Q003, Q023, Q028, Q037, Q039, and Q046) had a chunk hit of zero. This indicates that the retrieval system sometimes identified a relevant document but failed to return the expected passage within the top five chunks.
+Document Hit Rate@5 reached 1.000, while Chunk Hit Rate@5 was 0.875 and Chunk Recall@5 was 0.760.
 
-Possible contributing factors include chunk boundaries, query wording, semantic similarity, and the distribution of relevant information across documents. Document-level retrieval success therefore did not guarantee that the generation model received the precise evidence required to answer the question.
+Six scored questions — Q003, Q023, Q028, Q037, Q039, and Q046 — had a chunk hit of zero. In these cases, the system did not retrieve any of the expected chunks within the top five results.
 
-### B. Some generated answers contained insufficiently supported claims
+This suggests that the retriever could identify a relevant document but still miss the specific passage containing the information needed to answer the question.
 
-Several questions received faithfulness scores below 1.0. Examples include Q020, Q021, Q022, Q023, and Q028. Q028 received a score of zero, while Q021 received 0.500.
+There are several possible reasons for this. Relevant information may have been split across chunk boundaries, the wording of a question may not have matched the wording in the document closely enough, or semantically similar passages may have ranked higher than the expected passage.
 
-Some of these questions also experienced chunk-level retrieval problems. This suggests that insufficient retrieved evidence may have contributed to weaker answers. However, retrieval metrics alone cannot prove the cause of every faithfulness failure. Answer-generation behavior and judge interpretation may also have contributed.
+Whatever the cause, the result highlights an important limitation: retrieving a relevant document is not enough if the generation model does not receive the right supporting text.
 
-Ambiguous questions Q036–Q040 also received scores below 1.0. These cases demonstrate that answers to ambiguous questions require careful interpretation and should avoid presenting assumptions as established facts.
+### B. Some generated answers included claims that were not fully supported
+
+The evaluation also identified questions where the generated answers did not receive a perfect faithfulness score.
+
+Examples include Q020, Q021, Q022, Q023, and Q028. Q028 received a score of 0.000, while Q021 received 0.500.
+
+Some of these questions also had chunk-level retrieval problems. This suggests that missing or incomplete evidence may have affected the generated answers. However, retrieval results alone cannot explain every faithfulness failure. The way the answer generator interpreted the available context, as well as how the evaluation judge assessed the answer, may also have played a role.
+
+Questions Q036–Q040 presented another challenge because they were ambiguous. These cases showed that the system needs to be careful when interpreting questions that can have more than one meaning. It should avoid turning assumptions into statements that sound like confirmed facts.
 
 ### C. Handling unanswerable questions and missing employee information
 
-Questions involving individual employee information exposed an important limitation in the system's abstention behavior.
+Questions involving individual employee information exposed another weakness in the original system: knowing when not to answer.
 
-For example, general PTO policy documents may describe accrual rates, caps, and usage procedures, but they do not necessarily establish an individual employee's current accrued or remaining PTO balance.
+For example, an HR policy may explain PTO accrual rates, limits, and usage procedures. However, this information does not tell the system how much PTO a particular employee has currently accrued or how much they have left.
 
-Similarly, the benefits material used for Q045 did not identify a confirmed health insurer or employee premium amount.
+The benefits-related question Q045 raised a similar issue. The available benefits material did not identify a confirmed health insurer or provide an employee premium amount.
 
 The original faithfulness scores for Q041, Q045, and Q050 were 0.333, 0.000, and 0.500, respectively.
 
-These results exposed weaknesses in how the answer generator handled missing information. The system needed clearer instructions to distinguish general policy information from individual employee records, avoid estimating unavailable values, and recommend an appropriate next step.
+These results showed that the answer generator needed clearer instructions for handling missing information. It had to distinguish between general policy rules and individual employee records, avoid making up values that were not available, and provide a sensible next step when the documents could not answer a question.
 
-### D. Limitations of automated faithfulness evaluation
+### D. The automated faithfulness judge had its own limitations
 
-The LLM-based judge also introduced evaluation challenges.
+The answer generator was not the only part of the system that needed improvement. The LLM-based evaluation judge also produced some challenges.
 
-The original judge did not consistently distinguish between supported claims, contradicted claims, and information that could not be verified using the retrieved evidence.
+In the original version, the judge did not always distinguish clearly between information that was supported by the retrieved evidence, information that was contradicted by it, and information that simply could not be verified.
 
-A further difficulty involved claims about missing information. The absence of a particular fact from the retrieved chunks does not automatically establish that the entire document corpus lacks that information.
+One important distinction is that failing to find a fact in the retrieved chunks does not prove that the fact is missing from the entire document collection. The judge needs to be careful not to treat these two situations as the same.
 
-The judge also had difficulty distinguishing factual assertions from operational recommendations. For example, recommending that an employee consult HR is not necessarily a factual claim about an existing company procedure.
+It also struggled with operational recommendations. For example, suggesting that an employee contact HR is different from making a factual claim that a particular company procedure exists. A recommendation should not automatically be judged in the same way as a factual statement.
 
-These limitations show that automated faithfulness scores should be interpreted as estimates rather than definitive measurements of correctness or completeness.
+This made one thing clear: automated faithfulness scores are useful for evaluation, but they should not be treated as perfect measurements of answer correctness or completeness.
 
 ## 4. Improvements Implemented and Regression Testing
 
-The answer-generation instructions were revised to strengthen evidence-grounding, source separation, template handling, and abstention behavior. Additional instructions were introduced to prevent the system from inventing individual employee information and to recommend appropriate next steps when the retrieved evidence was insufficient.
+After reviewing the initial results, I made changes to both the answer-generation instructions and the faithfulness judge.
 
-The faithfulness judge was also updated to classify claims into three categories:
+The answer-generation instructions were revised to place more emphasis on using retrieved evidence, keeping different policy sources separate, handling template content carefully, and abstaining when the available information was insufficient.
 
-- **Supported:** Directly supported by retrieved evidence.
-- **Contradicted:** Directly contradicted by retrieved evidence.
-- **Unverifiable:** Neither established nor contradicted by retrieved evidence.
+I also added clearer instructions to prevent the system from inventing individual employee information and to encourage it to suggest an appropriate next step when it could not provide a reliable answer.
 
-Targeted regression tests were conducted on Q041, Q045, and Q050. Existing retrieved chunks were reused, while answers were regenerated using the revised instructions.
+The faithfulness judge was updated to classify each claim into one of three categories:
+
+- **Supported:** The retrieved evidence directly supports the claim.
+- **Contradicted:** The retrieved evidence directly conflicts with the claim.
+- **Unverifiable:** The retrieved evidence neither establishes nor contradicts the claim.
+
+To check whether these changes helped, I ran targeted regression tests on Q041, Q045, and Q050. I reused the existing retrieved chunks and regenerated the answers using the revised instructions.
 
 | Question | Original faithfulness | Updated faithfulness |
 |---|---:|---:|
@@ -84,30 +98,36 @@ Targeted regression tests were conducted on Q041, Q045, and Q050. Existing retri
 | Q045 | 0.000 | 1.000 |
 | Q050 | 0.500 | 0.667 |
 
-Q041 improved because the revised answer clearly distinguished general PTO rules from individual employee balances and recommended consulting an authorized HR record or contacting HR.
+**Q041:** The revised answer clearly separated general PTO rules from an individual employee's actual balance. Instead of guessing the missing information, it recommended checking an authorized HR record or contacting HR. This resulted in a faithfulness score of 1.000.
 
-Q045 improved because the revised answer avoided inventing an insurer or premium amount. However, the answer still omitted useful context about the benefits document's template placeholder and its referral to HR. This demonstrates that high faithfulness does not automatically guarantee answer completeness.
+**Q045:** The revised answer avoided making up an insurer or premium amount, which improved its faithfulness score to 1.000. However, it still missed some useful context: the benefits document contained a template placeholder and referred employees to HR for further details. This was a useful reminder that an answer can be faithful to the evidence without being complete.
 
-Q050 improved partially. The judge classified the recommendation to consult an authorized HR system as unverifiable because the retrieved evidence did not explicitly establish that procedure. This exposed a remaining inconsistency in how the judge evaluates operational guidance.
+**Q050:** The score improved from 0.500 to 0.667. However, the judge still classified the recommendation to consult an authorized HR system as unverifiable because the retrieved evidence did not explicitly confirm that procedure. This showed that the revised judge still had difficulty evaluating certain types of operational guidance.
 
-These three results represent targeted regression experiments. They should not be interpreted as a new, consistently evaluated 50-question benchmark because the remaining 47 questions retain results from the earlier evaluation configuration.
+These results are from three targeted regression tests, not a new full evaluation. The other 47 questions still have results from the original configuration, so the updated scores should not be presented as a new 50-question benchmark.
 
 ## 5. Remaining Limitations and Future Improvements
 
-The project highlights several areas for further development:
+Although the changes improved the handling of some questions, there are still areas where the system could perform better.
 
-1. **Improve chunk-level retrieval:** Experiment with chunk size, overlap, and retrieval strategies to improve passage-level coverage without sacrificing document-level performance.
-2. **Improve answer completeness:** Ensure that answers include relevant qualifications, template context, and available next steps while remaining strictly grounded in retrieved evidence.
-3. **Strengthen abstention behavior:** Test more unanswerable questions and ensure the system does not estimate or fabricate missing employee-specific information.
-4. **Improve judge reliability:** Compare automated assessments against manually reviewed examples and evaluate consistency when handling missing information and operational recommendations.
-5. **Run a consistent final benchmark:** Evaluate all 50 questions using one consistent answer-generation and judge configuration before publishing any updated aggregate faithfulness score.
+1. **Improve chunk-level retrieval:** Experiment with different chunk sizes, overlap settings, and retrieval strategies to improve the chances of finding the exact passages needed to answer questions.
+
+2. **Improve answer completeness:** Make sure answers include relevant qualifications, template context, and available next steps without introducing information that is not supported by the retrieved evidence.
+
+3. **Strengthen abstention behavior:** Test more unanswerable questions and check whether the system consistently avoids estimating or inventing missing employee-specific information.
+
+4. **Improve judge reliability:** Compare the automated judge's assessments against manually reviewed examples. This would help identify where the judge struggles with missing information, unsupported claims, and operational recommendations.
+
+5. **Run a consistent final benchmark:** After making further improvements, evaluate all 50 questions using the same answer-generation and judge configuration. This would provide a fair basis for comparing the updated results with the original baseline.
 
 ## 6. Conclusion
 
-The evaluation demonstrates that strong document-level retrieval does not necessarily guarantee precise passage retrieval or fully faithful answers. The main observed challenges involved missed relevant chunks, insufficiently supported claims, incomplete answers, unanswerable questions, and limitations in automated LLM-based judging.
+The evaluation showed that achieving strong document-level retrieval does not automatically lead to accurate passage retrieval or fully faithful answers.
 
-The targeted improvements produced substantial faithfulness gains for Q041 and Q045, while Q050 demonstrated that some judge limitations remain unresolved.
+The main issues I observed were missed relevant chunks, claims that were not sufficiently supported, incomplete answers, difficulties with unanswerable questions, and limitations in the automated LLM-based judge.
 
-An important finding from this project is that RAG quality cannot be measured through retrieval success or answer faithfulness alone. A reliable evaluation process must also consider answer completeness, evidence attribution, abstention behavior, and the limitations of automated judging.
+The targeted improvements made a noticeable difference for Q041 and Q045. Q050 also improved, although it revealed that some inconsistencies in how the judge handles operational recommendations still need attention.
 
-The project therefore provides both a working RAG evaluation pipeline and a documented analysis of its practical failure modes, improvements, and remaining limitations.
+One of the most important lessons from this project is that RAG performance cannot be judged by retrieval scores or faithfulness scores alone. It is also important to consider whether an answer is complete, whether its claims can be traced back to evidence, whether the system knows when to abstain, and whether the evaluation process itself is reliable.
+
+Overall, this project gave me an opportunity to build a working RAG evaluation pipeline and, just as importantly, examine where it falls short. The failure cases and regression tests helped identify practical improvements while also showing which problems remain unresolved.
