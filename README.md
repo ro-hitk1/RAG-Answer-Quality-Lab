@@ -436,6 +436,4 @@ The main observation is that retrieving the correct document does not always gua
 - Run a consistent full-dataset benchmark after major prompt or judge changes.
 
 
-## License
 
-Add an appropriate license before distributing the repository publicly.
