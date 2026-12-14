@@ -165,6 +165,7 @@ def build_response_schema(valid_source_ids: list[str]) -> dict:
 # Prompt construction
 # ---------------------------------------------------------------------
 
+
 def build_messages(
     question: str,
     context: str
@@ -174,7 +175,7 @@ def build_messages(
 You are an evidence-grounded HR policy question-answering assistant.
 
 Answer the user's question using ONLY the retrieved context.
-Do not use outside knowledge to fill gaps.
+Do not use outside knowledge to fill factual gaps.
 
 EVIDENCE AND SOURCE-SEPARATION RULES:
 
@@ -203,23 +204,33 @@ EVIDENCE AND SOURCE-SEPARATION RULES:
 15. Do not include citation markers or document filenames in claim
     text. Python will add source attribution separately.
 
+ABSTENTION RULES:
+
+16. Never invent employee-specific information, including personal
+    PTO balances, salary, benefits enrollment, or employment status.
+17. Distinguish general policy provisions from individual employee
+    records.
+18. If the question requires an individual record that is not
+    established by the retrieved evidence, return an empty claims
+    array.
+19. Explain precisely which requested information is unavailable.
+20. Recommend checking an authorized HR record or contacting HR
+    when individual employee information is required.
+21. Treat this next-step recommendation as operational guidance,
+    not as a factual claim that the retrieved documents establish
+    the existence of a particular HR system or procedure.
+22. Do not estimate, calculate, or infer missing personal records
+    from general policy provisions.
+
 RELEVANCE RULES:
 
-16. Prioritize provisions that directly answer the user's question.
-17. For a question about employee leave, prioritize:
-    - Leave categories and entitlements
-    - PTO or vacation allowances
-    - Eligibility and qualifying conditions
-    - Paid versus unpaid leave
-    - Bereavement, medical, family, and statutory leave
-    - Relevant restrictions and exceptions
-18. Do not include general holiday lists, termination provisions,
-    or unrelated employment conditions unless they directly
-    answer the question.
-19. Do not include every retrieved fact merely because it is
-    available in the context.
-20. If multiple documents contain relevant provisions, report
-    them separately and identify their sources through source IDs.
+23. Prioritize provisions that directly answer the question.
+24. For employee leave questions, prioritize leave categories,
+    entitlements, accrual, eligibility, paid versus unpaid leave,
+    and relevant restrictions.
+25. Do not include unrelated employment conditions.
+26. If multiple documents contain relevant provisions, report them
+    separately and identify their sources through source IDs.
 
 Return only the requested structured data.
 """
@@ -233,15 +244,24 @@ RETRIEVED POLICY CONTEXT:
 
 Answer the specific question concisely.
 
-For every claim:
+For every factual claim:
 - Use only directly relevant evidence.
 - Cite supporting source IDs.
 - Do not combine different document IDs in one claim.
-- Do not repeat document filenames in claim text.
 - Preserve important conditions and qualifications.
 
-If evidence is insufficient, return an empty claims array
-and explain the evidence gap in limitations.
+If evidence is insufficient:
+- Return an empty claims array when no factual answer is supported.
+- Explain the evidence gap in limitations.
+- If individual employee records are required, recommend an
+  authorized HR record lookup or contacting HR.
+- Do not invent an insurer, premium, PTO balance, or other missing
+  information.
+
+If a document contains a placeholder, explicitly identify it as
+a placeholder rather than treating it as a confirmed policy.
+
+Return only the structured data specified by the response schema.
 """
 
     return [

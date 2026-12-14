@@ -1,0 +1,8 @@
+chromadb
+google-genai
+groq
+pandas
+python-docx
+python-dotenv
+pypdf
+streamlit

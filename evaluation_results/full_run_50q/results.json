@@ -1,8 +1,8 @@
 {
   "summary": {
     "total_questions": 50,
-    "successful_questions": 40,
-    "failed_questions": 10,
+    "successful_questions": 50,
+    "failed_questions": 0,
     "document_hit_mean": 1.0,
     "document_hit_scored_questions": 48,
     "document_recall_mean": 0.9423611111111111,
@@ -11,14 +11,14 @@
     "chunk_hit_scored_questions": 48,
     "chunk_recall_mean": 0.7601495726495726,
     "chunk_recall_scored_questions": 48,
-    "faithfulness_score_mean": 0.9079960317460317,
-    "faithfulness_score_scored_questions": 40,
+    "faithfulness_score_mean": 0.9197301587301587,
+    "faithfulness_score_scored_questions": 50,
     "document_hit_rate_at_k": 1.0,
     "document_recall_at_k": 0.9423611111111111,
     "chunk_hit_rate_at_k": 0.875,
     "chunk_recall_at_k": 0.7601495726495726,
-    "mean_faithfulness": 0.9079960317460317,
-    "faithfulness_scored_questions": 40,
+    "mean_faithfulness": 0.9197301587301587,
+    "faithfulness_scored_questions": 50,
     "retrieval_scored_questions": 48
   },
   "results": [
@@ -7101,7 +7101,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "faithfulness_judge_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": null,
       "document_recall": null,
@@ -7169,25 +7169,67 @@
           "content": "Working Hours, PTO and Vacation\n\nWorking hours and leave policies are vital parts of an informative Employee Handbook. Outline your working time policies by modifying our template.\n\nDownload this template in a .doc format by clicking on the link at the bottom of this page.\n\nKeep in mind that this template is not a legal document and may not take into account all relevant local or national laws. Please ask your attorney to review your finalized policy documents or Handbook.\n\nContents:\n\nWorking hours\n\nPaid time off (PTO)\n\nHolidays\n\nSick leave\n\nLong-term illness\n\nBereavement leave\n\nJury duty and voting\n\nParental leave\n\nPaternity and maternity leave\n\nWorking hours, time off and leave template\n\nIn this section, we explain our provisions for your working hours and time off. We include [five]"
         }
       ],
-      "answer": "Limitations:\n\n- The provided policy documents describe PTO accrual rates, usage rules, and caps, but none specify that the system can retrieve or report an individual employee's current accrued PTO balance. Therefore, the corpus does not contain evidence to establish a specific employee's balance or to define system behavior for such a request.",
+      "answer": "Limitations:\n\n- The provided documents describe general PTO accrual rates, caps, and usage procedures, but they do not contain any individual employee's current accrued PTO balance.\n\n- Therefore, the corpus cannot establish an individual employee's specific PTO balance.\n\n- To obtain the current accrued PTO balance for a particular employee, consult the authorized HR system or contact the HR department.",
       "sources": [],
       "generation_model": "openai/gpt-oss-120b",
       "generation_usage": {
-        "completion_tokens": 280,
-        "prompt_tokens": 1975,
-        "total_tokens": 2255,
-        "completion_time": 0.585645446,
+        "completion_tokens": 224,
+        "prompt_tokens": 2136,
+        "total_tokens": 2360,
+        "completion_time": 0.468601395,
         "completion_tokens_details": {
-          "reasoning_tokens": 190
+          "reasoning_tokens": 123
         },
-        "prompt_time": 0.06508907,
-        "prompt_tokens_details": {
-          "cached_tokens": 512
-        },
-        "queue_time": 0.052949708,
-        "total_time": 0.650734516
+        "prompt_time": 0.114774901,
+        "prompt_tokens_details": null,
+        "queue_time": 0.375054214,
+        "total_time": 0.583376296
       },
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196625, Requested 4062. Please try again in 4m56.784s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The provided documents describe general PTO accrual rates, caps, and usage procedures.",
+        "The provided documents do not contain any individual employee's current accrued PTO balance.",
+        "Therefore, the corpus cannot establish an individual employee's specific PTO balance."
+      ],
+      "unsupported_claims": [],
+      "unverifiable_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The provided documents describe general PTO accrual rates, caps, and usage procedures.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003"
+          ],
+          "reason": "Chunk 9a674f0004e1ddf4_0003 explicitly mentions an accrual rate of 1.7 days per month, a cap of 25 days overall, and that PTO requests are made through the HRIS, which together constitute general accrual rates, caps, and usage procedures."
+        },
+        {
+          "claim": "The provided documents do not contain any individual employee's current accrued PTO balance.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003",
+            "9a674f0004e1ddf4_0004",
+            "9a674f0004e1ddf4_0006",
+            "9a674f0004e1ddf4_0001"
+          ],
+          "reason": "All retrieved chunks (e.g., 9a674f0004e1ddf4_0003, 9a674f0004e1ddf4_0004, 9a674f0004e1ddf4_0006, 9a674f0004e1ddf4_0001) only discuss general policies and never present a specific employee's accrued PTO balance, confirming the documents lack such individual data."
+        },
+        {
+          "claim": "Therefore, the corpus cannot establish an individual employee's specific PTO balance.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003",
+            "9a674f0004e1ddf4_0004",
+            "9a674f0004e1ddf4_0006",
+            "9a674f0004e1ddf4_0001"
+          ],
+          "reason": "Since the retrieved evidence contains only general PTO policy information and no individual balances, the corpus is unable to determine a specific employee's accrued PTO balance."
+        }
+      ],
+      "faithfulness_reason": "The answer makes three factual statements about the content of the retrieved documents, all of which are directly supported by the provided evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q042",
@@ -7209,7 +7251,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7283,7 +7325,43 @@
           "content": "han your regular working hours. We will pay for overtime work according to local and national laws.\n\n[Insert this if employees are in the U.S: If you are an exempt employee, you are not entitled to overtime pay by federal law. In the event that an exempt employee must work overtime, we will set a cap for overtime hours at [10 hours per week] to prevent overworking and burnout.\n\nIf you are a non-exempt employee, you are entitled to overtime pay of one and a half times your wage. Please record your overtime hours accurately, so we can calculate your pay correctly. We also ask you to work overtime only after it’s authorized by your supervisor to make our record-keeping easier.]\n\nPayroll\n\nWe pay your salary or wage [at the end of month/ every 15th and end of month] by [checks/ bank transfers/"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196609, Requested 4054. Please try again in 4m46.416s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The retrieved documents (C1, C2, C3, C4, C5) do not specify the name of the employer that adopted the Working-Hours template.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 228,
+        "prompt_tokens": 1818,
+        "total_tokens": 2046,
+        "completion_time": 0.476425998,
+        "completion_tokens_details": {
+          "reasoning_tokens": 163
+        },
+        "prompt_time": 0.087435542,
+        "prompt_tokens_details": null,
+        "queue_time": 0.371532231,
+        "total_time": 0.56386154
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The retrieved documents (C1, C2, C3, C4, C5) do not specify the name of the employer that adopted the Working-Hours template."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The retrieved documents (C1, C2, C3, C4, C5) do not specify the name of the employer that adopted the Working-Hours template.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0001",
+            "9a674f0004e1ddf4_0002",
+            "9e1c1c82691173e0_0001",
+            "fe9e119590d7c6cd_0007",
+            "781750a4aa30a630_0004"
+          ],
+          "reason": "All provided chunks describe template content or policy details but contain no employer name, confirming the claim that the employer is not specified."
+        }
+      ],
+      "faithfulness_reason": "The answer correctly states that the employer name is absent from the retrieved documents, which is supported by the evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q043",
@@ -7305,7 +7383,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7377,7 +7455,60 @@
           "content": "inform your manager and send a sick leave request [through our HRIS.] You may take a partial day off or work from home, but we advise you to rest and recuperate for a day before returning to work.\n\nUse your PTO or arrange for a flexible work schedule if you want to attend routine health care (e.g. doctor’s/dentist’s appointments.)\n\nOccasionally, we may ask you to submit a physician’s note or other medical certification and/or complete a sick leave form. We will do this for insurance purposes if you are absent for more than [three days] of sick leave.\n\nLong-term illness\n\n[Insert this section in your handbook if you employ 50 or more employees in the U.S.: The U.S. Family and Medical Leave Act provides employees 12 weeks of unpaid, job-protected leave in a 12-month period with the same"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196600, Requested 3783. Please try again in 2m45.456s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "According to Working-Hours-PTO-and-Vacation.docx: The employer provides one week of paid sick leave; if local law requires a greater number of sick days, the statutory amount will apply. [C3]",
+      "sources": [
+        {
+          "source_id": "C3",
+          "stable_source_key": "9a674f0004e1ddf4::9a674f0004e1ddf4_0006",
+          "document_id": "9a674f0004e1ddf4",
+          "chunk_id": "9a674f0004e1ddf4_0006",
+          "source_file": "Working-Hours-PTO-and-Vacation.docx",
+          "file_type": null,
+          "page_number": -1,
+          "chunk_index": 6,
+          "similarity": 0.689769983291626
+        }
+      ],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 337,
+        "prompt_tokens": 1878,
+        "total_tokens": 2215,
+        "completion_time": 0.705744577,
+        "completion_tokens_details": {
+          "reasoning_tokens": 264
+        },
+        "prompt_time": 0.33268329,
+        "prompt_tokens_details": null,
+        "queue_time": 0.163242975,
+        "total_time": 1.038427867
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The employer provides one week of paid sick leave.",
+        "If local law requires a greater number of sick days, the statutory amount will apply."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The employer provides one week of paid sick leave.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0006"
+          ],
+          "reason": "Chunk 9a674f0004e1ddf4_0006 explicitly states \"We offer [one week] of [paid] sick leave.\""
+        },
+        {
+          "claim": "If local law requires a greater number of sick days, the statutory amount will apply.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0006"
+          ],
+          "reason": "The same chunk notes that in jurisdictions with higher legal entitlements, the employer will follow that law."
+        }
+      ],
+      "faithfulness_reason": "All factual claims in the answer are directly supported by the retrieved evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q044",
@@ -7399,7 +7530,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "faithfulness_judge_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7500,7 +7631,41 @@
         "queue_time": 0.050180221,
         "total_time": 1.080564627
       },
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198451, Requested 3792. Please try again in 16m8.975999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The Working‑Hours template includes a placeholder “[can/cannot] transfer any remaining PTO to the next year”.",
+        "The policy does not definitively state whether unused PTO can be carried forward.",
+        "The evidence contains a placeholder rather than a concrete rule, so the policy’s stance on PTO carry‑forward is unclear."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The Working‑Hours template includes a placeholder “[can/cannot] transfer any remaining PTO to the next year”.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003"
+          ],
+          "reason": "The retrieved chunk 9a674f0004e1ddf4_0003 contains the exact sentence “You [can/cannot] transfer any remaining PTO to the next year,” confirming the presence of the placeholder."
+        },
+        {
+          "claim": "The policy does not definitively state whether unused PTO can be carried forward.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003"
+          ],
+          "reason": "Because the same chunk only shows a placeholder “[can/cannot]” rather than a definitive rule, it indicates the policy is not explicit about carry‑forward."
+        },
+        {
+          "claim": "The evidence contains a placeholder rather than a concrete rule, so the policy’s stance on PTO carry‑forward is unclear.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003"
+          ],
+          "reason": "The chunk shows a placeholder, confirming there is no concrete rule, which makes the stance unclear."
+        }
+      ],
+      "faithfulness_reason": "All factual statements in the answer are directly supported by the retrieved evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q045",
@@ -7522,7 +7687,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7594,7 +7759,57 @@
           "content": "pensation.\nOur company has a workers’ compensation policy according to guidelines of the states (or countries) we\noperate in. [Insert summary of your workers compensation insurance packages and details on who will\nhandle workers’ compensation when employees are injured. If you operate in multiple states or\ncountries, mention any specific guidelines and, if possible, provide employees with contact details of\nworkers compensation boards for the states or countries you operate in.]\nWork from home\nIf your job doesn’t require you to be present at our premises, you can occasionally work from home\n(WFH). We normally allow [one day per week.] If you need to telecommute for more days per week, talk\nto your manager.\nPlease inform your manager that you want to work from home [using our HRIS] at"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198442, Requested 3704. Please try again in 15m27.072s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The provided documents do not specify the name of the health insurer offering the group health insurance.\n\n- The employee premium amount for the group health insurance is not mentioned in the retrieved policy context.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 182,
+        "prompt_tokens": 1960,
+        "total_tokens": 2142,
+        "completion_time": 0.390628106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 114
+        },
+        "prompt_time": 0.080747648,
+        "prompt_tokens_details": null,
+        "queue_time": 0.163221249,
+        "total_time": 0.471375754
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The provided documents do not specify the name of the health insurer offering the group health insurance.",
+        "The employee premium amount for the group health insurance is not mentioned in the retrieved policy context."
+      ],
+      "unsupported_claims": [],
+      "unverifiable_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The provided documents do not specify the name of the health insurer offering the group health insurance.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "55e2aa0cd09a1422_0002",
+            "55e2aa0cd09a1422_0003",
+            "55e2aa0cd09a1422_0001",
+            "55e2aa0cd09a1422_0005"
+          ],
+          "reason": "All retrieved chunks (55e2aa0cd09a1422_0002, 55e2aa0cd09a1422_0003, 55e2aa0cd09a1422_0001, 55e2aa0cd09a1422_0005) discuss group health insurance but contain no insurer name, directly confirming the documents lack that information."
+        },
+        {
+          "claim": "The employee premium amount for the group health insurance is not mentioned in the retrieved policy context.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "55e2aa0cd09a1422_0002",
+            "55e2aa0cd09a1422_0003",
+            "55e2aa0cd09a1422_0001",
+            "55e2aa0cd09a1422_0005"
+          ],
+          "reason": "None of the retrieved chunks provide any premium amount for the group health insurance, directly supporting the claim that the amount is not mentioned."
+        }
+      ],
+      "faithfulness_reason": "Both factual statements in the answer are directly supported by the retrieved evidence, which lacks both the insurer name and premium amount.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q046",
@@ -7615,7 +7830,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7690,7 +7905,43 @@
           "content": "r actions. We all make mistakes or need to\nmake tough decisions and it’s important we own up to them. Failing to be\naccountable on a regular basis or in important situations (e.g. a crucial\nmistake in our financial records) will result in termination. If you take\nresponsibility and come up with ways to fix your mistakes where possible, you\nwill be in a far better position.\n\nTeamwork\nWorking well with others is a virtue, rather than an obligation. You will\ncertainly get to work autonomously and be focused on your own projects and\nresponsibilities. But, you should also be ready to collaborate with and help\nothers.\nBe generous with your expertise and knowledge. Be open to learning and\nevolving. If days go by without you consulting or brainstorming with anyone,\nyou are missing out on"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198433, Requested 3611. Please try again in 14m43.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The retrieved documents do not contain any information about salary bands for a Senior Data Analyst.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 195,
+        "prompt_tokens": 1706,
+        "total_tokens": 1901,
+        "completion_time": 0.405117268,
+        "completion_tokens_details": {
+          "reasoning_tokens": 148
+        },
+        "prompt_time": 0.079899695,
+        "prompt_tokens_details": null,
+        "queue_time": 0.168966779,
+        "total_time": 0.485016963
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The retrieved documents do not contain any information about salary bands for a Senior Data Analyst."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The retrieved documents do not contain any information about salary bands for a Senior Data Analyst.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "4023c91591fa4aa0_0008",
+            "781750a4aa30a630_0003",
+            "fe9e119590d7c6cd_0007",
+            "f58898c3856d4a59_0016",
+            "8666b5e3c56f4c62_0017"
+          ],
+          "reason": "None of the retrieved chunks mention salary bands or the role Senior Data Analyst, so the claim that the documents lack such information is directly supported by the evidence."
+        }
+      ],
+      "faithfulness_reason": "The answer makes a factual claim about the absence of salary band information, which is supported by the retrieved evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q047",
@@ -7712,7 +7963,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7785,7 +8036,69 @@
           "content": "ovide general guidelines and should be used as a reference. It may not take into account all relevant local, state or federal laws and is not a legal document. Neither the author nor Workable will assume any legal liability that may arise from the use of this policy."
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198425, Requested 3637. Please try again in 14m50.784s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "According to Working-Hours-PTO-and-Vacation.docx: The corpus includes FMLA eligibility criteria stating an employee must have worked for more than 12 months and at least 1,250 hours in the preceding 12 months to qualify. [C2]",
+      "sources": [
+        {
+          "source_id": "C2",
+          "stable_source_key": "9a674f0004e1ddf4::9a674f0004e1ddf4_0008",
+          "document_id": "9a674f0004e1ddf4",
+          "chunk_id": "9a674f0004e1ddf4_0008",
+          "source_file": "Working-Hours-PTO-and-Vacation.docx",
+          "file_type": null,
+          "page_number": -1,
+          "chunk_index": 8,
+          "similarity": 0.6497526168823242
+        }
+      ],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 381,
+        "prompt_tokens": 1732,
+        "total_tokens": 2113,
+        "completion_time": 0.802130383,
+        "completion_tokens_details": {
+          "reasoning_tokens": 298
+        },
+        "prompt_time": 0.092862746,
+        "prompt_tokens_details": null,
+        "queue_time": 0.28981359,
+        "total_time": 0.894993129
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "An employee must have worked for more than 12 months to qualify for FMLA leave.",
+        "An employee must have worked at least 1,250 hours in the preceding 12 months to qualify for FMLA leave.",
+        "The FMLA eligibility criteria are found in the document Working-Hours-PTO-and-Vacation.docx."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "An employee must have worked for more than 12 months to qualify for FMLA leave.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0008"
+          ],
+          "reason": "The retrieved chunk from Working-Hours-PTO-and-Vacation.docx explicitly states that eligibility requires having worked for more than 12 months."
+        },
+        {
+          "claim": "An employee must have worked at least 1,250 hours in the preceding 12 months to qualify for FMLA leave.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0008"
+          ],
+          "reason": "The same chunk specifies the 1,250‑hour requirement within the 12 months before leave begins."
+        },
+        {
+          "claim": "The FMLA eligibility criteria are found in the document Working-Hours-PTO-and-Vacation.docx.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0008"
+          ],
+          "reason": "The evidence comes from a chunk labeled as belonging to Working-Hours-PTO-and-Vacation.docx, confirming the source of the criteria."
+        }
+      ],
+      "faithfulness_reason": "All factual statements in the answer are directly supported by the retrieved evidence from the specified document.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q048",
@@ -7808,7 +8121,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7880,7 +8193,50 @@
           "content": "ice of termination.\n2. Form of communication: Written notice may be delivered via email or certified mail, with return receipt requested.\n3. Required documentation: A copy of the signed termination letter, employee ID card, and any other relevant documents must be attached to the notice.\n4. Confirmation of delivery: The person delivering the notice must obtain a signature from the employee as proof of delivery. If the employee refuses to sign, the notice will be deemed served when it is emailed or mailed.\n\nSupport services\n\nThe organization may offer support services, such as career counseling or outplacement assistance, to affected employees. These services will be provided at no cost to the employee and may include access to job search resources, resume-building workshops, and"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198416, Requested 3711. Please try again in 15m18.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The provided policy documents are generic templates and do not specify any state-specific termination-notice law applicable to the employee.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 183,
+        "prompt_tokens": 1806,
+        "total_tokens": 1989,
+        "completion_time": 0.394382255,
+        "completion_tokens_details": {
+          "reasoning_tokens": 130
+        },
+        "prompt_time": 0.103448714,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "queue_time": 0.163458557,
+        "total_time": 0.497830969
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The provided policy documents are generic templates.",
+        "The provided policy documents do not specify any state-specific termination-notice law applicable to the employee."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The provided policy documents are generic templates.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "4023c91591fa4aa0_0007"
+          ],
+          "reason": "Chunk 0007 contains a disclaimer stating the policy is a template meant to provide general guidelines and may not account for all local, state, or federal laws, indicating it is a generic template."
+        },
+        {
+          "claim": "The provided policy documents do not specify any state-specific termination-notice law applicable to the employee.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "4023c91591fa4aa0_0007"
+          ],
+          "reason": "The same disclaimer in chunk 0007 notes the template may not take into account relevant state laws, and the other chunks contain no mention of any state-specific termination‑notice law, confirming the documents lack such specifications."
+        }
+      ],
+      "faithfulness_reason": "The answer makes two factual claims about the nature of the retrieved policy documents; both are directly supported by the disclaimer in chunk 0007.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q049",
@@ -7903,7 +8259,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": 1,
       "document_recall": 1.0,
@@ -7976,7 +8332,52 @@
           "content": "olicy brief & purpose\n\nOur Performance Management Policy provides a framework for managing, enhancing and improving the performance of our employees. This policy provides practical advice to avoid issues that might arise from performance management.\n\nScope\n\nThis policy applies to all employees.\n\nPolicy elements\n\nUnderstanding Performance Management\n\nPerformance Management is an ongoing process of communication between a supervisor and an employee that occurs throughout the year, in support of accomplishing the strategic objectives of the organization. The communication process includes clarifying expectations, setting objectives, identifying goals, providing feedback, and reviewing results.\n\nImplementing performance management\n\nWe are committed to maintaining a positive work environment"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198408, Requested 3683. Please try again in 15m3.312s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The provided policy documents do not specify the employee's scheduled performance-review dates; they only mention that reviews may be annual, bi-annual, or quarterly without concrete dates.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 236,
+        "prompt_tokens": 1778,
+        "total_tokens": 2014,
+        "completion_time": 0.491076684,
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        },
+        "prompt_time": 0.274380629,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "queue_time": 0.162430256,
+        "total_time": 0.765457313
+      },
+      "faithfulness_score": 1.0,
+      "supported_claims": [
+        "The provided policy documents do not specify the employee's scheduled performance-review dates.",
+        "They only mention that reviews may be annual, bi-annual, or quarterly without concrete dates."
+      ],
+      "unsupported_claims": [],
+      "claim_assessments": [
+        {
+          "claim": "The provided policy documents do not specify the employee's scheduled performance-review dates.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "781750a4aa30a630_0005",
+            "781750a4aa30a630_0006"
+          ],
+          "reason": "The retrieved chunks only describe the review cadence (annual, bi-annual, quarterly) and contain no concrete calendar dates, confirming that specific dates are not provided."
+        },
+        {
+          "claim": "They only mention that reviews may be annual, bi-annual, or quarterly without concrete dates.",
+          "supported": true,
+          "supporting_chunk_ids": [
+            "781750a4aa30a630_0005",
+            "781750a4aa30a630_0006"
+          ],
+          "reason": "Both chunks explicitly state that performance reviews are established as annual/bi-annual/quarterly, and no specific dates are given."
+        }
+      ],
+      "faithfulness_reason": "The answer accurately reflects the content of the retrieved policy documents, noting the absence of specific review dates and the mention of review frequency only.",
+      "judge_model": "openai/gpt-oss-120b"
     },
     {
       "question_id": "Q050",
@@ -7993,7 +8394,7 @@
       ],
       "review_status": "source_checked_model_review",
       "top_k": 5,
-      "status": "answer_generation_failed",
+      "status": "success",
       "retrieved_k": 5,
       "document_hit": null,
       "document_recall": null,
@@ -8061,7 +8462,68 @@
           "content": "ing on a holiday. If you are an exempt employee, we will grant you an additional day of PTO that you must take within [12 months] after that holiday.\n\nWe [will/ won’t] count hours you worked on a holiday to decide whether you are entitled to overtime pay.\n\nSick leave\n\nWe offer [one week] of [paid] sick leave. In states or countries where employees are entitled to a greater number of sick leave days by law, we will follow that law. You can take sick leave to recover from short-term illness, injuries, mental issues and other indisposition. If you have the flu or other contagious disease, please use your sick days.\n\nIf you become sick, inform your manager and send a sick leave request [through our HRIS.] You may take a partial day off or work from home, but we advise you to rest and"
         }
       ],
-      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9rhf288eresyrrthg7mhrxn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198399, Requested 4200. Please try again in 18m42.768s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      "answer": "Limitations:\n\n- The provided policy documents do not contain the employee's personal PTO balance. Individual PTO balances are not disclosed in the retrieved evidence and must be obtained from the authorized HR system or by contacting HR.",
+      "sources": [],
+      "generation_model": "openai/gpt-oss-120b",
+      "generation_usage": {
+        "completion_tokens": 230,
+        "prompt_tokens": 2125,
+        "total_tokens": 2355,
+        "completion_time": 0.483852526,
+        "completion_tokens_details": {
+          "reasoning_tokens": 162
+        },
+        "prompt_time": 0.105594278,
+        "prompt_tokens_details": null,
+        "queue_time": 0.373781843,
+        "total_time": 0.589446804
+      },
+      "faithfulness_score": 0.6666666666666666,
+      "supported_claims": [
+        "The provided policy documents do not contain the employee's personal PTO balance.",
+        "Individual PTO balances are not disclosed in the retrieved evidence."
+      ],
+      "unsupported_claims": [],
+      "unverifiable_claims": [
+        "The employee's personal PTO balance must be obtained from the authorized HR system or by contacting HR."
+      ],
+      "claim_assessments": [
+        {
+          "claim": "The provided policy documents do not contain the employee's personal PTO balance.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003",
+            "9a674f0004e1ddf4_0001",
+            "9a674f0004e1ddf4_0004",
+            "dac99b6b131844c0_0004",
+            "9a674f0004e1ddf4_0006"
+          ],
+          "reason": "All retrieved chunks contain only generic PTO policy information and no individual employee balance data, confirming the documents lack the personal PTO balance."
+        },
+        {
+          "claim": "Individual PTO balances are not disclosed in the retrieved evidence.",
+          "supported": true,
+          "classification": "supported",
+          "supporting_chunk_ids": [
+            "9a674f0004e1ddf4_0003",
+            "9a674f0004e1ddf4_0001",
+            "9a674f0004e1ddf4_0004",
+            "dac99b6b131844c0_0004",
+            "9a674f0004e1ddf4_0006"
+          ],
+          "reason": "The retrieved evidence consists solely of policy text and does not disclose any individual's PTO balance."
+        },
+        {
+          "claim": "The employee's personal PTO balance must be obtained from the authorized HR system or by contacting HR.",
+          "supported": false,
+          "classification": "unverifiable",
+          "supporting_chunk_ids": [],
+          "reason": "The retrieved evidence does not specify how an employee should obtain their personal PTO balance; it only describes general PTO request procedures."
+        }
+      ],
+      "faithfulness_reason": "The answer makes three factual claims; two are supported by the absence of personal balance information in the retrieved policy documents, while the third is not addressed by the evidence.",
+      "judge_model": "openai/gpt-oss-120b"
     }
   ]
 }

@@ -22,20 +22,53 @@ retrieval-augmented question-answering system.
 Evaluate only factual claims made in the answer, using only the
 retrieved evidence supplied with the question.
 
+Classify every factual claim into exactly one category:
+
+1. supported:
+   Retrieved evidence directly supports the claim.
+
+2. contradicted:
+   Retrieved evidence directly conflicts with the claim.
+
+3. unverifiable:
+   Retrieved evidence neither establishes nor contradicts the claim.
+
 Rules:
+
 1. Do not use outside knowledge or assumptions.
 2. A citation alone does not prove that a claim is supported.
-3. Mark a claim supported only when the retrieved evidence directly
+3. Mark a claim supported only when retrieved evidence directly
    supports it.
-4. For every supported claim, identify the exact retrieved chunk IDs.
-5. For unsupported claims, use an empty supporting_chunk_ids list.
-6. Do not confuse answer completeness with faithfulness.
-7. A clear abstention without unsupported factual claims is faithful.
-8. Never invent chunk IDs.
-9. Include every substantive factual claim separately.
-10. Do not mark a claim supported merely because it sounds plausible.
+4. For supported claims, identify the exact retrieved chunk IDs.
+5. For contradicted claims, identify the chunks that directly
+   contradict the claim.
+6. For unverifiable claims, use an empty supporting_chunk_ids list.
+7. Never invent chunk IDs.
+8. Do not confuse answer completeness with faithfulness.
+9. A clear abstention without unsupported factual claims is faithful.
+10. Include every substantive factual claim separately.
+11. Do not mark a claim supported merely because it sounds plausible.
+12. Do not mark a claim contradicted merely because evidence is absent.
+13. Absence of information in retrieved chunks does not prove that
+    information is absent from the entire corpus.
+14. Distinguish general policy information from individual employee
+    records.
+15. A recommendation to consult HR or an authorized HR record is
+    operational guidance, not proof that a specific HR system exists.
+16. A document placeholder must not be treated as a confirmed policy.
+17. Do not penalize a clear abstention for not answering a question
+    that the retrieved evidence cannot answer.
 
-Return the exact JSON structure required by the supplied schema.
+For questions about missing information:
+
+- "The retrieved evidence does not establish the employee's PTO
+  balance" may be supported if it accurately describes the supplied
+  evidence and its scope.
+- "The entire corpus contains no PTO record" is unverifiable unless
+  the supplied evidence establishes that broader claim.
+- "The insurer is Company X" is contradicted only if the evidence
+  directly establishes a different insurer. Otherwise it is
+  unverifiable.
 
 If the answer contains no substantive factual claims and clearly
 abstains, return an empty claim_assessments list and set
@@ -43,12 +76,10 @@ is_clear_abstention to true.
 
 If there are no factual claims but the answer is not a clear
 abstention, set is_clear_abstention to false.
+
+Return only the exact JSON structure required by the supplied schema.
 """.strip()
 
-
-# ---------------------------------------------------------------------
-# Strict Groq JSON schema
-# ---------------------------------------------------------------------
 
 JUDGE_RESPONSE_SCHEMA = {
     "type": "object",
@@ -58,37 +89,32 @@ JUDGE_RESPONSE_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "claim": {
-                        "type": "string"
-                    },
-                    "supported": {
-                        "type": "boolean"
+                    "claim": {"type": "string"},
+                    "classification": {
+                        "type": "string",
+                        "enum": [
+                            "supported",
+                            "contradicted",
+                            "unverifiable"
+                        ]
                     },
                     "supporting_chunk_ids": {
                         "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
+                        "items": {"type": "string"}
                     },
-                    "reason": {
-                        "type": "string"
-                    }
+                    "reason": {"type": "string"}
                 },
                 "required": [
                     "claim",
-                    "supported",
+                    "classification",
                     "supporting_chunk_ids",
                     "reason"
                 ],
                 "additionalProperties": False
             }
         },
-        "is_clear_abstention": {
-            "type": "boolean"
-        },
-        "reason": {
-            "type": "string"
-        }
+        "is_clear_abstention": {"type": "boolean"},
+        "reason": {"type": "string"}
     },
     "required": [
         "claim_assessments",
@@ -98,10 +124,6 @@ JUDGE_RESPONSE_SCHEMA = {
     "additionalProperties": False
 }
 
-
-# ---------------------------------------------------------------------
-# Input validation and evidence preparation
-# ---------------------------------------------------------------------
 
 def _prepare_evidence(
     retrieved_chunks: list[dict[str, Any]]
@@ -156,42 +178,31 @@ def _prepare_evidence(
     return evidence, valid_chunk_ids
 
 
-# ---------------------------------------------------------------------
-# Judge response validation and scoring
-# ---------------------------------------------------------------------
-
 def _validate_judge_payload(
     payload: dict[str, Any],
     valid_chunk_ids: set[str]
 ) -> dict[str, Any]:
 
     if not isinstance(payload, dict):
-        raise ValueError(
-            "Judge response must be a JSON object."
-        )
+        raise ValueError("Judge response must be a JSON object.")
 
     assessments = payload.get("claim_assessments")
     clear_abstention = payload.get("is_clear_abstention")
     overall_reason = payload.get("reason")
 
     if not isinstance(assessments, list):
-        raise ValueError(
-            "claim_assessments must be a list."
-        )
+        raise ValueError("claim_assessments must be a list.")
 
     if not isinstance(clear_abstention, bool):
-        raise ValueError(
-            "is_clear_abstention must be boolean."
-        )
+        raise ValueError("is_clear_abstention must be boolean.")
 
     if not isinstance(overall_reason, str):
-        raise ValueError(
-            "Judge reason must be a string."
-        )
+        raise ValueError("Judge reason must be a string.")
 
     normalized_assessments = []
     supported_claims = []
     unsupported_claims = []
+    unverifiable_claims = []
 
     for index, item in enumerate(assessments, start=1):
 
@@ -201,7 +212,7 @@ def _validate_judge_payload(
             )
 
         claim = item.get("claim")
-        supported = item.get("supported")
+        classification = item.get("classification")
         chunk_ids = item.get("supporting_chunk_ids")
         reason = item.get("reason")
 
@@ -210,9 +221,13 @@ def _validate_judge_payload(
                 f"Claim assessment {index} has an invalid claim."
             )
 
-        if not isinstance(supported, bool):
+        if classification not in {
+            "supported",
+            "contradicted",
+            "unverifiable"
+        }:
             raise ValueError(
-                f"Claim assessment {index} has an invalid supported value."
+                f"Claim assessment {index} has an invalid classification."
             )
 
         if not isinstance(chunk_ids, list) or not all(
@@ -242,30 +257,31 @@ def _validate_judge_payload(
                 f"{sorted(unknown_ids)}"
             )
 
-        # A supported claim must identify actual retrieved evidence.
-        if supported and not chunk_ids:
-            supported = False
+        if classification == "supported" and not chunk_ids:
+            classification = "unverifiable"
             reason = (
                 reason + " " if reason else ""
             ) + (
-                "Marked unsupported because no supporting retrieved "
-                "chunk was identified."
+                "Reclassified as unverifiable because no supporting "
+                "retrieved chunk was identified."
             )
 
-        # Unsupported claims must not be represented as evidence-backed.
-        if not supported:
+        if classification == "unverifiable":
             chunk_ids = []
 
-        claim = claim.strip()
+        if classification == "supported":
+            supported_claims.append(claim.strip())
 
-        if supported:
-            supported_claims.append(claim)
+        elif classification == "contradicted":
+            unsupported_claims.append(claim.strip())
+
         else:
-            unsupported_claims.append(claim)
+            unverifiable_claims.append(claim.strip())
 
         normalized_assessments.append({
-            "claim": claim,
-            "supported": supported,
+            "claim": claim.strip(),
+            "supported": classification == "supported",
+            "classification": classification,
             "supporting_chunk_ids": chunk_ids,
             "reason": reason.strip()
         })
@@ -276,7 +292,11 @@ def _validate_judge_payload(
             "is_clear_abstention is true."
         )
 
-    total_claims = len(supported_claims) + len(unsupported_claims)
+    total_claims = (
+        len(supported_claims)
+        + len(unsupported_claims)
+        + len(unverifiable_claims)
+    )
 
     if total_claims:
         faithfulness_score = (
@@ -291,14 +311,11 @@ def _validate_judge_payload(
         "faithfulness_score": faithfulness_score,
         "supported_claims": supported_claims,
         "unsupported_claims": unsupported_claims,
+        "unverifiable_claims": unverifiable_claims,
         "claim_assessments": normalized_assessments,
         "faithfulness_reason": overall_reason.strip()
     }
 
-
-# ---------------------------------------------------------------------
-# Main faithfulness evaluation function
-# ---------------------------------------------------------------------
 
 def evaluate_faithfulness(
     question: str,
@@ -308,20 +325,13 @@ def evaluate_faithfulness(
 ) -> dict[str, Any]:
     """
     Judge factual answer claims against retrieved evidence using Groq.
-
-    Returns the fields expected by faithfulness_evaluator.py
-    and evaluation_runner.py.
     """
 
     if not isinstance(question, str) or not question.strip():
-        raise ValueError(
-            "question must be a non-empty string."
-        )
+        raise ValueError("question must be a non-empty string.")
 
     if not isinstance(answer, str) or not answer.strip():
-        raise ValueError(
-            "answer must be a non-empty string."
-        )
+        raise ValueError("answer must be a non-empty string.")
 
     evidence, valid_chunk_ids = _prepare_evidence(
         retrieved_chunks
@@ -383,8 +393,7 @@ def evaluate_faithfulness(
             "Groq returned no faithfulness-judge completion."
         )
 
-    message = response.choices[0].message
-    content = message.content
+    content = response.choices[0].message.content
 
     if not isinstance(content, str) or not content.strip():
         raise RuntimeError(

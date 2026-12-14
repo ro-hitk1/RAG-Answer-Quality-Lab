@@ -1,9 +1,9 @@
 # RAG Evaluation Results
 
 - Questions evaluated: 50
-- Successful questions: 40
-- Failed questions: 10
-- Retrieval cutoff (K): 5
+- Successful questions: 50
+- Failed questions: 0
+- Retrieval cutoff (K): 3
 
 ## Aggregate Metrics
 
@@ -15,7 +15,7 @@ Metric values are macro-averages across questions with a defined score. Values r
 | Document Recall@K | 0.942 | 48 |
 | Chunk Hit Rate@K | 0.875 | 48 |
 | Chunk Recall@K | 0.760 | 48 |
-| Mean Faithfulness | 0.908 | 40 |
+| Mean Faithfulness | 0.920 | 50 |
 
 ## Per-question Results
 
@@ -61,16 +61,16 @@ Metric values are macro-averages across questions with a defined score. Values r
 | Q038 | ambiguous | success | 1.000 | 1.000 | 0.800 |
 | Q039 | ambiguous | success | 1.000 | 0.000 | 0.857 |
 | Q040 | ambiguous | success | 1.000 | 1.000 | 0.889 |
-| Q041 | unanswerable | faithfulness_judge_failed | N/A | N/A | N/A |
-| Q042 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q043 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q044 | unanswerable | faithfulness_judge_failed | 1.000 | 1.000 | N/A |
-| Q045 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q046 | unanswerable | answer_generation_failed | 1.000 | 0.000 | N/A |
-| Q047 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q048 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q049 | unanswerable | answer_generation_failed | 1.000 | 1.000 | N/A |
-| Q050 | unanswerable | answer_generation_failed | N/A | N/A | N/A |
+| Q041 | unanswerable | success | N/A | N/A | 1.000 |
+| Q042 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q043 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q044 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q045 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q046 | unanswerable | success | 1.000 | 0.000 | 1.000 |
+| Q047 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q048 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q049 | unanswerable | success | 1.000 | 1.000 | 1.000 |
+| Q050 | unanswerable | success | N/A | N/A | 0.667 |
 
 ## Metric Definitions
 
